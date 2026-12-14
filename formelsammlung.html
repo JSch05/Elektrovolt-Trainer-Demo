@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Formelsammlung · ElektroTrainer</title><style>:root{color-scheme:light;--ink:#152e3a;--navy:#112835;--line:#cbd9db;--mint:#7af0c5;--deep:#086551;--muted:#48636e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#f3f6f5;font:1rem/1.53 system-ui,sans-serif}
+[hidden]{display:none!important}.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:.5rem}.skip:focus{top:.5rem;z-index:2}a{color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #009b78;outline-offset:4px}header,.hero{background:var(--navy);color:#f5fbfb}header{border-bottom:1px solid #354c55}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:70px}.brand{font-size:1.15rem;font-weight:800;text-decoration:none;white-space:nowrap}.brand span{color:var(--mint);margin-right:.25rem}.navlinks{display:flex;gap:clamp(.65rem,2vw,1.4rem);align-items:center}.navlinks a{font-weight:650;text-decoration:none}.navlinks a:hover{text-decoration:underline}.login{border:1px solid #64838a;padding:.5rem .85rem;border-radius:8px;white-space:nowrap}
+.hero{background-image:radial-gradient(circle at 75% 40%,#21434a,transparent 58%)}.hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,6vw,85px);align-items:center;padding-block:clamp(38px,7vw,87px)}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:.81rem;margin:0 0 .65rem;color:var(--deep)}.hero .eyebrow{color:var(--mint)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.6rem,6.1vw,5.25rem);line-height:1.01;letter-spacing:-.058em;margin-bottom:1.2rem}h1 em{color:var(--mint);font-style:normal}.intro{font-size:clamp(1rem,2vw,1.22rem);max-width:37rem;color:#d4e5e8}.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.6rem}.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1rem;border-radius:8px;text-decoration:none;font-weight:780}.primary{color:#12342d;background:var(--mint)}.alt{border:1px solid #72929a}.button:hover{filter:brightness(.92)}
+.case{background:#173441;border:1px solid #49646c;border-radius:14px;padding:clamp(16px,3vw,26px)}.case h2{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.13;margin-bottom:.65rem}.case p:not(.eyebrow){color:#d4e5e8}.case a{color:var(--mint);font-weight:760;text-underline-offset:.2em}.led{display:inline-block;width:.58rem;height:.58rem;border-radius:50%;background:var(--mint);margin-right:.3rem}
+.mini-circuit{margin:1rem 0;background:#112835;padding:12px;border-radius:8px;color:#bce6e6}.mini-circuit div{display:flex;align-items:center;min-height:2.1rem}.mini-circuit span{flex:1;height:2px;background:#76a8a2}.mini-circuit i{border:1px solid #76a8a2;padding:.25rem .4rem;font:normal .88rem monospace}.mini-circuit b{font:700 .95rem monospace;margin:0 .35rem}
+.pitch{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:42px 0;border-bottom:1px solid var(--line)}.pitch h2,.curriculum h2{font-size:clamp(1.6rem,3vw,2.3rem);letter-spacing:-.035em;line-height:1.1;margin-bottom:.65rem}.pitch p:not(.eyebrow),.curriculum>p:not(.eyebrow){color:var(--muted);max-width:49rem}.pitch ol{margin:0;padding-left:1.5rem}.pitch li+li{margin-top:.55rem}.pitch li::marker{font-weight:800;color:var(--deep)}
+.curriculum{padding-block:42px 48px}.filters{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.15rem}.filters button{min-height:43px;padding:.42rem .8rem;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit;font-weight:650;cursor:pointer}.filters button[aria-pressed=true]{color:white;background:var(--deep);border-color:var(--deep)}.count{font-size:.875rem;margin:.5rem 0 .75rem}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:start}.field{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px;overflow-wrap:anywhere;scroll-margin-top:1rem}.fieldmeta{display:flex;align-items:center;justify-content:space-between;gap:.4rem;font-size:.875rem;color:var(--muted);margin-bottom:.55rem}.fieldmeta b{color:var(--deep)}.field h3{line-height:1.23;font-size:1.1rem;margin-bottom:.5rem}.tag{display:inline-block;padding:.17rem .42rem;background:#edf2f2;border-radius:5px;font-weight:700;font-size:.875rem;color:#3c5961}.tag.live{color:#075740;background:#d2f7e9}.field>p{margin:.65rem 0}.field details{border-top:1px solid #e3ebeb;padding-top:.45rem}.field details p{margin:.45rem 0}.field summary{cursor:pointer;font-weight:730;color:var(--deep)}.solution{margin-top:.55rem}.case-link{display:inline-block;margin-top:.7rem;color:var(--deep);font-weight:800;text-underline-offset:.18em}.source{font-size:.91rem;margin-top:1.1rem}.source a{color:var(--deep)}footer{background:var(--navy);color:#edf5f5;padding:20px 0}footer .wrap{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap}footer p,footer a{font-size:.9rem;color:#e0e9eb}
+@media(max-width:850px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{width:calc(100% - 30px)}nav{min-height:61px}.navlinks a:not(.login){display:none}.hero-grid,.pitch{grid-template-columns:1fr}.pitch{gap:15px;padding-block:30px}.curriculum{padding-block:30px}.fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.field .assignment{display:block;width:fit-content;margin-top:.7rem}.field .assignment+.case-link{display:block;width:fit-content;font-weight:650}
+.practice-page{max-width:760px;padding-block:clamp(23px,5vw,55px)}.practice-page h1{font-size:clamp(2rem,6.8vw,3.8rem);line-height:1.04;margin-bottom:1.25rem}
+.job,.decision{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,4vw,25px);margin-bottom:14px}.job h2,.decision h2{line-height:1.2;font-size:clamp(1.2rem,3vw,1.58rem)}.job .client{color:var(--muted);font-weight:680;margin-top:.45rem}.job blockquote{margin:.75rem 0;padding:.3rem .8rem;border-left:3px solid #65ad9d;background:#eef7f4}.job a{display:inline-block;margin-top:.65rem;color:var(--deep);font-weight:750}.decision form{margin-top:.9rem}.decision fieldset{margin:0 0 .65rem;padding:0;border:0;min-width:0}.option{display:flex;align-items:flex-start;gap:.65rem;min-height:44px;padding:.65rem .7rem;border:1px solid var(--line);border-radius:8px;margin:.45rem 0;cursor:pointer}.option:has(input:checked){border-color:var(--deep);background:#effaf6}.option input{margin:.25rem 0 0;accent-color:var(--deep);flex:0 0 auto;width:1.1rem;height:1.1rem}.decision button{font:inherit;font-weight:750;cursor:pointer;border:0}.decision button:disabled{opacity:.55;cursor:default}.decision button.light{background:#edf4f2;color:var(--ink)}.evidence{background:#e8f4f2;border-radius:8px;padding:.75rem;margin:.5rem 0 .85rem}.decision #feedback:not(:empty){padding:.55rem .65rem;margin:.65rem 0;border-radius:7px}.decision .good{background:#e7f8ef;color:#075a41}.decision .bad{background:#fff2e4;color:#783813}.done p:not(.eyebrow){margin-top:.55rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.userbar{padding-block:.8rem}.roleline{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650}.roleline button,.job form button{font:inherit;font-weight:730;cursor:pointer}.job form>div{margin:.65rem 0}.job form input{max-width:100%;font:inherit;min-height:44px;padding:.4rem .55rem;border:1px solid #9db5b8;border-radius:7px}.job form button{border:0}.roleline .logout button{appearance:none;-webkit-appearance:none;background:#fff;color:#161616;-webkit-text-fill-color:#161616;border:1px solid #21755e;border-radius:7px;min-height:44px;padding:.45rem .8rem;white-space:nowrap}
+
+.exercise-picker label{font-weight:700}.exercise-picker form>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem;align-items:center;margin-top:.35rem}.exercise-picker select{min-width:0;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:.45rem}.exercise-picker :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#numeric-answer{display:block;width:min(100%,14rem);min-height:44px;margin:.4rem 0 .65rem;padding:.45rem .6rem;border:1px solid #9db5b8;border-radius:7px;background:white;color:var(--ink);font:inherit;font-size:1rem}
+.calculation-hint{margin:.5rem 0;padding:.6rem .75rem;border-radius:8px;background:#edf4f2}.calculation-hint summary{cursor:pointer;font-weight:650}.calculation-hint p{margin-block:.45rem 0}
+</style>
+<style>
+.formula-page{max-width:940px}.formula-nav{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin-block:1.2rem}.formula-nav a{min-height:44px;display:inline-flex;align-items:center}.formula-page [id]{scroll-margin-top:6rem}.formula{font-size:clamp(1rem,3.8vw,1.24rem);font-weight:700;color:#086551;background:#eff8f4;border-left:3px solid #086551;padding:.6rem .8rem;overflow-wrap:anywhere}.formula-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.35rem .7rem;width:100%;margin:1rem 0 1.5rem}.formula-index a{min-height:44px;display:flex;align-items:center;gap:.45rem;padding:.3rem .55rem;border:1px solid #d5e5de;border-radius:.4rem;font-size:.95rem}.formula-index strong{white-space:nowrap}.formula-page .job{margin-bottom:1rem}.formula-page dl{margin:0}.formula-page dt{font-weight:700;margin-top:.7rem}.formula-page dd{margin:.25rem 0 0}.formula-page .case-links{display:flex;flex-wrap:wrap;gap:.6rem 1rem}.formula-page a:focus-visible{outline:2px solid #086551;outline-offset:3px}
+</style></head>
+<body><a class="skip" href="#inhalt">Zum Inhalt</a>
+<header><nav class="wrap"><a class="brand" href="./"><span>ϟ</span> ElektroTrainer</a><a class="login" href="./#uebungen">Zur Lernprobe</a></nav></header>
+<main class="wrap practice-page formula-page" id="inhalt"><p class="eyebrow">Energie- und Gebäudetechnik</p><h1>Formelsammlung</h1>
+<p>Die wichtigsten Rechenregeln für Energie- und Gebäudetechnik, sortiert nach LF 1–13. Die Reihenfolge folgt dem NRW-Bildungsplan. Der Plan nennt Kompetenzen und Themen, aber keine abschließende Formelliste. Diese Auswahl ergänzt die Formeln aus den Übungen um häufige Rechenfälle aus Ausbildung und Praxis.</p>
+<p>In der öffentlichen Lernprobe stehen drei Beispielaufträge zur Verfügung. Die Formelsammlung ist unabhängig davon nach allen 13 Lernfeldern sortiert.</p>
+<div class="formula-nav" aria-label="Nach Ausbildungsjahr springen"><a href="#jahr1">1. Ausbildungsjahr</a><a href="#jahr2">2. Ausbildungsjahr</a><a href="#jahr3">3. Ausbildungsjahr</a><a href="#jahr4">4. Ausbildungsjahr</a></div>
+<div class="formula-nav" aria-label="Nach Thema springen"><a href="#lf2">Leitung dimensionieren</a><a href="#lf5">Leitung absichern</a><a href="#lf6">P, Q und S</a><a href="#lf7">Stern-Dreieck-Anlauf</a><a href="#lf8">Strang- und Leiterwerte</a><a href="#wellenleistung">Mechanische Leistung</a></div>
+<nav class="wrap formula-index" aria-label="Direkt zum Lernfeld"><a href="#lf1"><strong>LF 1</strong> Grundlagen</a><a href="#lf2"><strong>LF 2</strong> Installation</a><a href="#lf3"><strong>LF 3</strong> Steuerung</a><a href="#lf4"><strong>LF 4</strong> IT</a><a href="#lf5"><strong>LF 5</strong> Schutz</a><a href="#lf6"><strong>LF 6</strong> Messung</a><a href="#lf7"><strong>LF 7</strong> SPS</a><a href="#lf8"><strong>LF 8</strong> Motoren</a><a href="#lf9"><strong>LF 9</strong> Gebäudekommunikation</a><a href="#lf10"><strong>LF 10</strong> Haustechnik</a><a href="#lf11"><strong>LF 11</strong> PV und Speicher</a><a href="#lf12"><strong>LF 12</strong> Anlagenplanung</a><a href="#lf13"><strong>LF 13</strong> Umbau und Nachweis</a></nav>
+<section class="job"><h2>Vor dem Rechnen</h2><p>Schreib die Einheit dazu und rechne erst am Ende rund. Für die Eingabe in den Übungen genügt die Zahl. Beispiel: 1,5 kW = 1.500 W, 750 mA = 0,75 A und 45 min = 0,75 h. Weiter: 1 MΩ = 1.000.000 Ω, 1 kWh = 3,6 MJ, 1 Byte = 8 bit. Verwende innerhalb einer Formel zusammenpassende Einheiten.</p><p>Die Beispiele sind vereinfacht. Sie ersetzen keine vollständige Auslegung oder Prüfung einer echten Anlage.</p></section>
+<section id="jahr1"><h2>1. Ausbildungsjahr</h2></section>
+<section class="job" id="lf1"><p class="eyebrow">Lernfeld 1</p><h2>Strom, Spannung und Widerstand</h2>
+<p class="formula">U = R · I &nbsp; | &nbsp; I = U ÷ R &nbsp; | &nbsp; R = U ÷ I</p><p class="formula">P = U · I &nbsp; | &nbsp; P = U² ÷ R</p>
+<p>U in Volt (V), I in Ampere (A), R in Ohm (Ω), P in Watt (W). Die Leistungsformeln hier gelten bei Gleichstrom oder einer rein ohmschen Wechselstromlast.</p>
+<p><strong>Beispiel:</strong> Eine ohmsche Last von 46 Ω zieht bei 230 V einen Strom von 5 A.</p>
+<h3>Verluste auf der Leitung</h3>
+<p class="formula">R = l ÷ (κ · A) &nbsp; | &nbsp; ΔU = I · R &nbsp; | &nbsp; Pᵥ = I² · R</p>
+<p>R ist der Widerstand des tatsächlich betrachteten Leitungswegs. Ist der Widerstand für Hin- und Rückleiter bereits angegeben, nicht nochmals verdoppeln. Beispiel: 0,20 Ω insgesamt bei 10 A ergeben 2 V Spannungsfall und 20 W Leitungsverlust.</p>
+
+<h3>Reihe, Parallel und Spannungsteiler</h3>
+<p class="formula">Reihe: R<sub>ges</sub> = R₁ + R₂ + … &nbsp; | &nbsp; Parallel: 1 ÷ R<sub>ges</sub> = 1 ÷ R₁ + 1 ÷ R₂ + …</p>
+<p class="formula">Zwei parallel: R<sub>ges</sub> = R₁ · R₂ ÷ (R₁ + R₂) &nbsp; | &nbsp; Unbelasteter Teiler: U₂ = U<sub>ges</sub> · R₂ ÷ (R₁ + R₂)</p>
+<p>In Reihe ist I überall gleich, parallel ist U an jedem Zweig gleich und die Ströme addieren sich. Beispiel: 60 Ω und 30 Ω parallel ergeben 20 Ω. Ein angeschlossener Verbraucher belastet einen Spannungsteiler und verändert das Ergebnis.</p>
+<h3>Elektrische Arbeit und Kosten</h3><p class="formula">W = P · t &nbsp; | &nbsp; Verbrauchskosten = W<sub>kWh</sub> · Arbeitspreis</p><p>Beispiel: 800 W für 3 h sind 2,4 kWh. Ein fester Grundpreis ist darin nicht enthalten.</p>
+<p><a href="./#lf1">Beispielauftrag für LF 1 öffnen</a></p></section>
+<section class="job" id="lf2"><p class="eyebrow">Lernfeld 2</p><h2>Betriebsstrom und Spannungsfall</h2>
+<p class="formula">I = P ÷ U &nbsp; | &nbsp; ΔU = 2 · l · I ÷ (κ · A) &nbsp; | &nbsp; ΔU % = 100 · ΔU ÷ U</p>
+<p>Hierfür wird eine einphasige ohmsche Last angenommen. l ist der einfache Leitungsweg in m, A der Querschnitt in mm² und κ die Leitfähigkeit, in den Übungen für Kupfer näherungsweise 56 m/(Ω·mm²). Der Faktor 2 zählt Hin- und Rückleiter.</p>
+<p><strong>Beispiel:</strong> 14 m, 10 A und 2,5 mm² ergeben rund 2,00 V bzw. 0,87 % bei 230 V.</p>
+<p>Spannungsfall und Strombelastbarkeit getrennt prüfen. Der zulässige Spannungsfall ist in den Aufgaben vorgegeben.</p>
+<h3>Mit Leistungsfaktor rechnen</h3>
+<p class="formula">Einphasig, sinusförmig: I = P ÷ (U · cos φ)</p>
+<p>Wird nur der ohmsche Anteil des Leitungs-Spannungsfalls angesetzt, gilt näherungsweise einphasig ΔU ≈ 2 · l · I · cos φ ÷ (κ · A). In der ohmschen Übung ist cos φ = 1. Bei relevanter Leitungsreaktanz reicht die Näherung nicht.</p>
+<h3>Strombelastbarkeit korrigieren</h3>
+<p class="formula">I<sub>Z</sub> = I<sub>Tabelle</sub> · f<sub>Temperatur</sub> · f<sub>Häufung</sub> · …</p>
+<p>Rechne nur mit den Faktoren, die für deine Verlegebedingungen gelten, und berücksichtige sie nicht doppelt. Beispiel: 25 A Tabellenwert mal 0,90 und 0,80 ergeben 18 A. Ein 20-A-Schutzorgan wäre dafür nach der Nennstrombedingung zu groß. Die weiteren Prüfungen stehen in <a href="#lf5">LF 5</a>; den symmetrischen Drehstromfall findest du in <a href="#lf12">LF 12</a>.</p>
+
+<h3>Mindestquerschnitt und maximale Länge aus dem Spannungsfall</h3>
+<p class="formula">Einphasig, ohmsch: A<sub>min</sub> ≈ 2 · l · I ÷ (κ · ΔU<sub>zul</sub>) &nbsp; | &nbsp; l<sub>max</sub> ≈ κ · A · ΔU<sub>zul</sub> ÷ (2 · I)</p>
+<p>ΔU<sub>zul</sub> ist das verbleibende Spannungsfallbudget des betrachteten Abschnitts, nicht pauschal immer derselbe Prozentwert. Beispiel: 30 m, 16 A, κ = 56 und 6,9 V ergeben A<sub>min</sub> ≈ 2,48 mm². Danach passenden verfügbaren Querschnitt und alle anderen Bedingungen getrennt prüfen.</p>
+<h3>Leiterwiderstand bei anderer Temperatur</h3>
+<p class="formula">R<sub>ϑ</sub> ≈ R<sub>20</sub> · [1 + α<sub>20</sub> · (ϑ − 20 °C)]</p>
+<p>α<sub>20</sub> in 1/K; bei Kupfer näherungsweise 0,00393/K. Beispiel: 1,00 Ω bei 20 °C werden bei 70 °C rund 1,20 Ω. Für die tatsächliche Auslegung gelten die Daten und Rechenbedingungen des Leiters.</p>
+<p><a href="./#lf2">Beispielauftrag für LF 2 öffnen</a></p></section>
+<section class="job" id="lf3"><p class="eyebrow">Lernfeld 3</p><h2>Nachlaufzeit und elektrische Energie</h2>
+<p class="formula">t<sub>gesamt</sub> = Anzahl · Nachlaufzeit &nbsp; | &nbsp; W = P · t</p>
+<p>Zähle nur Schaltvorgänge ohne zeitliche Überlappung einfach zusammen. Bei Leistung in W und Zeit in h kommt die Energie in Wh heraus. 60 s = 1 min; 60 min = 1 h.</p>
+<p><strong>Beispiel:</strong> 40 getrennte Schaltvorgänge à 45 s ergeben 30 min. Bei 80 W sind das 40 Wh.</p>
+<h3>Schaltspiele, Tastgrad und Hysterese</h3>
+<p class="formula">T = t<sub>ein</sub> + t<sub>aus</sub> &nbsp; | &nbsp; f = 1 ÷ T &nbsp; | &nbsp; D = t<sub>ein</sub> ÷ T · 100 %</p>
+<p>Für f in Hz die Periodendauer in Sekunden einsetzen. Bei konstanter Leistung im Ein-Zustand und vernachlässigbarer Aus-Leistung gilt P<sub>mittel</sub> = P<sub>ein</sub> · D ÷ 100, wenn D als Prozentzahl eingesetzt wird. Beispiel: 20 s ein und 40 s aus ergeben 33,3 % Tastgrad.</p>
+<p class="formula">Breite der Hysterese = obere Schaltschwelle − untere Schaltschwelle</p>
+<p>Beispiel Heizung: ein bei 18,5 °C, aus bei 19,5 °C ergibt 1,0 K Hysterese. Dazwischen bleibt der vorherige Schaltzustand erhalten.</p>
+<p><a href="./#lf3">Beispielauftrag für LF 3 öffnen</a></p></section>
+<section class="job" id="lf4"><p class="eyebrow">Lernfeld 4</p><h2>Datenrate mit Reserve</h2>
+<p class="formula">D<sub>Plan</sub> = Summe der Datenraten · (1 + Reserve ÷ 100)</p>
+<p>Gib alle Datenraten z. B. in Mbit/s und die Reserve als Prozentzahl ein. Die freie Datenrate ist Anschlussbudget minus Planungswert.</p>
+<p><strong>Beispiel:</strong> Drei Kameras à 4 Mbit/s plus 20 % Reserve brauchen 14,4 Mbit/s.</p>
+<h3>Dateigröße, Übertragungsdauer und IPv4</h3>
+<p class="formula">t = Datenmenge in bit ÷ Nutzdatenrate in bit/s &nbsp; | &nbsp; Datenmenge = Datenrate · Zeit</p>
+<p>Beispiel: 120 MB bei effektiv 20 Mbit/s brauchen rechnerisch 48 s. MB und Mbit nicht verwechseln; Protokolloverhead und Schwankungen können die reale Dauer erhöhen.</p>
+<p class="formula">IPv4: Adressen = 2<sup>32 − p</sup> &nbsp; | &nbsp; übliche Hostanzahl = 2<sup>32 − p</sup> − 2</p>
+<p>p ist die Präfixlänge. Die zweite Formel gilt für normale IPv4-Subnetze, nicht für /31-Punkt-zu-Punkt-Verbindungen oder /32. Beispiel: /27 hat 32 Adressen, davon normalerweise 30 für Hosts.</p>
+<h3>PoE-Leistungsbudget</h3><p class="formula">P<sub>PoE,verplant</sub> = Σ P<sub>Port,zugeteilt</sub></p><p>Summe mit dem Switch-Budget vergleichen. Zuteilung pro Port und Leistung am Endgerät sind nicht dasselbe. Beispiel: Sechs Ports mit je 15,4 W Zuteilung verplanen 92,4 W.</p>
+</section>
+<section id="jahr2"><h2>2. Ausbildungsjahr</h2></section>
+<section class="job" id="lf5"><p class="eyebrow">Lernfeld 5</p><h2>Lasten auf Außenleiter verteilen</h2>
+<p class="formula">I<sub>L</sub> = Summe der Wirkleistungen auf diesem Außenleiter ÷ 230 V</p>
+<p>Diese Abschätzung gilt für gleichzeitig betriebene ohmsche Verbraucher zwischen diesem Außenleiter und N. Prüfe jede Phase getrennt. Das ergibt nicht den Neutralleiterstrom.</p>
+<p><strong>Beispiel:</strong> 1.380 W und 460 W auf demselben Außenleiter ergeben zusammen 8 A.</p>
+<h3>Überlastschutz und Kurzschlussschutz auseinanderhalten</h3>
+<p class="formula">I<sub>B</sub> ≤ I<sub>n</sub> ≤ I<sub>Z</sub> &nbsp; | &nbsp; I₂ ≤ 1,45 · I<sub>Z</sub></p>
+<p>I<sub>B</sub> ist der Betriebsstrom, I<sub>n</sub> der Bemessungs- bzw. bei einstellbaren Geräten der maßgebende Einstellstrom des Schutzorgans, I<sub>Z</sub> die korrigierte Strombelastbarkeit der Leitung. I₂ ist der Strom, bei dem das Schutzorgan unter den festgelegten Bedingungen innerhalb der konventionellen Zeit auslöst. Er hängt vom Gerät ab und ist nicht der magnetische Schnellauslösestrom.</p>
+<p><strong>Beispiel:</strong> Bei I<sub>Z</sub> = 18 A darf I₂ höchstens 26,10 A sein. Ob das Schutzgerät den Wert einhält, prüfst du anhand der passenden Gerätedaten.</p>
+<p class="formula">I<sub>cn</sub> ≥ I<sub>k,max</sub> (Haushalts-LS ohne nachgewiesenen Backup-Schutz)</p>
+<p>Hier vergleichst du das Bemessungskurzschlussausschaltvermögen mit dem maximalen prospektiven Kurzschlussstrom am Einbauort. Bei anderen Schutzgeräten gelten die jeweils passenden Kennwerte. Das ist nicht der Nachweis, dass am Leitungsende im Fehlerfall schnell genug abgeschaltet wird. Abschaltbedingungen und thermischer Kurzschlussschutz sind eigene Prüfungen. Ein FI/RCD ohne Überstromschutz ersetzt keinen LS-Schalter.</p>
+
+<h3>Abschaltbedingungen sowie thermischer Kurzschlussschutz</h3>
+<p class="formula">TN, Grundbedingung: Z<sub>s</sub> · I<sub>a</sub> ≤ U₀ &nbsp; | &nbsp; TT mit RCD: R<sub>A</sub> · I<sub>Δn</sub> ≤ U<sub>L,zul</sub></p>
+<p>Im TN-Modell zählt I<sub>a</sub> für die erforderliche Abschaltzeit. Im TT-Modell ist R<sub>A</sub> die Summe aus Erder- und Schutzleiterwiderstand des betrachteten Körpers; I<sub>Δn</sub> ist in A einzusetzen. Beispiel: 100 Ω × 0,03 A = 3 V rechnerisch. Das ist nur eine Teilbedingung; Abschaltzeit, Messbedingungen und der für den Anwendungsfall geltende Grenzwert sind separat zu prüfen.</p>
+<p class="formula">Adiabatisches Modell: I² · t ≤ k² · A² &nbsp; | &nbsp; A<sub>min</sub> = √(I² · t) ÷ k</p>
+<p>I²t in A²s, A in mm² und k abhängig von Werkstoff, Isolation und Temperaturgrenzen. Nur im zulässigen Anwendungsbereich; bei strombegrenzenden Geräten den Durchlassenergiewert aus Herstellerdaten verwenden. Nicht mit dem Ausschaltvermögen des Schutzgeräts verwechseln.</p>
+</section>
+<section class="job" id="lf6"><p class="eyebrow">Lernfeld 6</p><h2>Schleifenimpedanz auswerten</h2>
+<p class="formula">Iₖ = U₀ ÷ Zₛ &nbsp; | &nbsp; Zₛ,max = U₀ ÷ Iₐ</p>
+<p>Vereinfachtes Schulmodell: U₀ ist die Nennspannung gegen Erde in V, Zₛ die Fehlerschleifenimpedanz in Ω und Iₐ der für die geforderte Abschaltzeit angesetzte Auslösestrom in A. In der Praxis sind Korrekturen und die passende Schutzmaßnahme zu berücksichtigen.</p>
+<p><strong>Beispiel:</strong> Aus 230 V und 0,92 Ω ergeben sich im Modell 250 A.</p>
+<h3>Wirkleistung, Scheinleistung und Blindleistung</h3>
+<p class="formula">Einphasig: S = U · I &nbsp; | &nbsp; Drehstrom symmetrisch: S = √3 · U<sub>L</sub> · I<sub>L</sub></p>
+<p class="formula">P = S · cos φ &nbsp; | &nbsp; Q = S · sin φ &nbsp; | &nbsp; S² = P² + Q²</p>
+<p>P in W, S in VA, Q in var. U und I sind Effektivwerte, U<sub>L</sub> ist die Spannung zwischen zwei Außenleitern. Diese Leistungsdreieck-Formeln gelten für sinusförmige Größen. Bei verzerrtem Strom ist der Gesamtleistungsfaktor P/S nicht automatisch cos φ.</p>
+<p><strong>Beispiel:</strong> Einphasig 230 V und 2 A ergeben 460 VA. Bei induktivem cos φ = 0,80 sind das 368 W und 276 var.</p>
+
+<h3>Sinusspannung, Frequenz und Wechselstromwiderstand</h3>
+<p class="formula">Û = √2 · U<sub>eff</sub> &nbsp; | &nbsp; f = 1 ÷ T &nbsp; | &nbsp; ω = 2πf</p>
+<p class="formula">X<sub>L</sub> = 2πfL &nbsp; | &nbsp; X<sub>C</sub> = 1 ÷ (2πfC) &nbsp; | &nbsp; |Z| = √[R² + (X<sub>L</sub> − X<sub>C</sub>)²]</p>
+<p>Û gilt nur für sinusförmige Spannung; die Z-Formel gilt für eine RLC-Reihenschaltung. L in H, C in F, f in Hz, X und Z in Ω. Beispiel: 100 mH haben bei 50 Hz etwa 31,4 Ω induktiven Blindwiderstand.</p>
+<h3>Messabweichung eines Multimeters abschätzen</h3>
+<p class="formula">Fehlergrenze = Messwertbetrag · Prozentwert ÷ 100 + Digits · Wert der letzten Stelle</p>
+<p>Nur wenn das Datenblatt die Genauigkeit in dieser Form angibt. Beispiel: 23,0 V bei ±(0,5 % vom Messwert + 2 Digits) und Auflösung 0,1 V ergeben ±0,315 V nach dieser Angabe. Angaben zu Bereich, Temperatur und Messverfahren beachten.</p>
+</section>
+<section class="job" id="lf7"><p class="eyebrow">Lernfeld 7</p><h2>Pumpenlaufzeit und Timer</h2>
+<p class="formula">ΔV = V<sub>Start</sub> − V<sub>Stopp</sub> &nbsp; | &nbsp; t = ΔV ÷ q<sub>V</sub></p>
+<p>Bei Volumen in Litern und Fördermenge q<sub>V</sub> in l/min erhältst du Minuten. Das gilt bei konstantem Volumenstrom und ohne Zulauf. Ein Timer ersetzt keinen Mindeststandschutz.</p>
+<p><strong>Beispiel:</strong> 180 l bei 30 l/min benötigen 6 min bzw. 360 s.</p>
+<h3>Stern-Dreieck-Anlauf im vereinfachten Modell</h3>
+<p class="formula">U<sub>Str,Y</sub> = U<sub>L</sub> ÷ √3 &nbsp; | &nbsp; I<sub>L,Y</sub> ≈ I<sub>L,Δ</sub> ÷ 3</p>
+<p>Der Vergleich gilt beim Anlauf desselben Motors an derselben Netzspannung und unter vergleichbaren Bedingungen. Das Anlaufmoment fällt im Modell ebenfalls auf etwa ein Drittel. Beispiel: 63 A beim direkten Dreieckanlauf entsprechen etwa 21 A beim Sternanlauf. Das ist nicht das Verhältnis der Nennströme aus zwei verschiedenen Typenschildspannungen.</p>
+<p>An einem 400-V-Netz muss der Motor für 400 V in Dreieck ausgelegt sein, wenn er nach dem Anlauf in Dreieck betrieben werden soll. Bei einem Motor mit Kennzeichnung Δ 230 / Y 400 V ist dieser Betrieb in Dreieck am 400-V-Netz nicht zulässig. Keine Umschaltzeiten aus dem Beispiel auf reale Anlagen übertragen.</p>
+
+<h3>Analoge Signale skalieren</h3>
+<p class="formula">y = y<sub>min</sub> + (x − x<sub>min</sub>) · (y<sub>max</sub> − y<sub>min</sub>) ÷ (x<sub>max</sub> − x<sub>min</sub>)</p>
+<p>Für lineare Zuordnung, z. B. 4–20 mA auf 0–10 bar: 12 mA entsprechen 5 bar. Die 4 mA sind der Anfangswert, nicht 0 mA. Rohwertbereich und Fehlerzustände aus dem Datenblatt übernehmen.</p>
+<h3>Impulse, Zähler und negative Rückkopplung</h3>
+<p class="formula">Volumen = Impulse ÷ (Impulse pro Liter) &nbsp; | &nbsp; Drehzahl in min⁻¹ = 60 · f ÷ (Impulse pro Umdrehung)</p>
+<p class="formula">Regelabweichung e = Sollwert − Istwert</p>
+<p>Beispiel: 40 Hz und zwei Impulse pro Umdrehung ergeben 1.200 min⁻¹. Für die Regelabweichung müssen Soll- und Istwert dieselbe Einheit haben.</p>
+</section>
+<section class="job" id="lf8"><p class="eyebrow">Lernfeld 8</p><h2>Drehstrommotor: Aufnahme, Abgabe und Verluste</h2>
+<p class="formula">P₁ = P₂ ÷ η &nbsp; | &nbsp; P₁ = √3 · U · I · cos φ &nbsp; | &nbsp; P<sub>V</sub> = P₁ − P₂</p>
+<p>P₁ ist die elektrische Wirkleistung, P₂ die mechanische Abgabeleistung, η der Wirkungsgrad als Dezimalzahl. Bei symmetrischer Drehstromlast ist U die Spannung zwischen zwei Außenleitern. Mit V und A ergibt sich P in W.</p>
+<p><strong>Beispiel:</strong> 1,8 kW an der Motorwelle bei 90 % Wirkungsgrad bedeuten 2,0 kW Aufnahme und 0,2 kW Verluste.</p>
+<h3>Leiter- und Stranggrößen bei symmetrischer Last</h3>
+<p class="formula">Stern (Y): U<sub>L</sub> = √3 · U<sub>Str</sub> &nbsp; | &nbsp; I<sub>L</sub> = I<sub>Str</sub></p>
+<p class="formula">Dreieck (Δ): U<sub>L</sub> = U<sub>Str</sub> &nbsp; | &nbsp; I<sub>L</sub> = √3 · I<sub>Str</sub></p>
+<p>U<sub>L</sub> misst du zwischen zwei Außenleitern, U<sub>Str</sub> über einem einzelnen Strang. I<sub>L</sub> ist der Strom im Außenleiter, I<sub>Str</sub> der Strom durch einen einzelnen Strang. Beispiel: Bei 400 V Außenleiterspannung liegen in Stern rund 231 V am Strang, in Dreieck 400 V. Bei 3 A Strangstrom sind es in Stern 3 A Leiterstrom, in Dreieck rund 5,20 A.</p>
+<h3 id="wellenleistung">Mechanische Leistung, Wirkungsgrad und Verluste</h3>
+<p class="formula">ω = 2π · n ÷ 60 &nbsp; | &nbsp; P<sub>mech</sub> = M · ω</p>
+<p class="formula">η = P₂ ÷ P₁ &nbsp; | &nbsp; Pᵥ = P₁ − P₂ &nbsp; | &nbsp; P₁ = P₂ ÷ η</p>
+<p>n in min⁻¹, ω in rad/s, M in N·m. Mit diesen Einheiten ist P<sub>mech</sub> in W. Beim Motor ist P₁ die aufgenommene elektrische <strong>Wirkleistung</strong> und P₂ die abgegebene mechanische Leistung. Beispiel: 20 N·m bei 1.500 min⁻¹ ergeben rund 3,14 kW an der Welle.</p>
+
+<h3>Synchrondrehzahl, Schlupf und Kraftleistung</h3>
+<p class="formula">n<sub>s</sub> = 60 · f ÷ p &nbsp; | &nbsp; s = (n<sub>s</sub> − n) ÷ n<sub>s</sub> &nbsp; | &nbsp; P<sub>mech</sub> = F · v</p>
+<p>p ist die Zahl der Polpaare, n in min⁻¹. Schlupf für Prozent mit 100 multiplizieren. 50 Hz und zwei Polpaare ergeben 1.500 min⁻¹; bei 1.450 min⁻¹ sind das rund 3,3 % Schlupf. F · v gilt für Kraft in Bewegungsrichtung, F in N und v in m/s.</p>
+<h3>Transformator: ideale Übersetzung</h3>
+<p class="formula">U₁ ÷ U₂ = N₁ ÷ N₂ ≈ I₂ ÷ I₁</p>
+<p>N ist die Windungszahl. Der Stromvergleich gilt idealisiert unter Last. Beispiel: 230 V auf 24 V entspricht etwa 9,58:1 bei Spannung und Windungszahl; bei 2 A sekundär wären primär ideal rund 0,21 A zu erwarten.</p>
+</section>
+<section id="jahr3"><h2>3. Ausbildungsjahr</h2></section>
+<section class="job" id="lf9"><p class="eyebrow">Lernfeld 9</p><h2>Strombudget einer Buslinie</h2>
+<p class="formula">I<sub>Bedarf</sub> = Summe der Geräteströme &nbsp; | &nbsp; I<sub>Reserve</sub> = I<sub>Netzteil</sub> − I<sub>Bedarf</sub></p>
+<p>Verwende die passenden Datenblattwerte und rechne durchgehend in mA oder A.</p>
+<p><strong>Beispiel:</strong> 15 Geräte à 12 mA brauchen 180 mA. Bei 320 mA bleiben rechnerisch 140 mA frei.</p>
+<h3>Pegel und Dämpfung in der Gebäudekommunikation</h3>
+<p class="formula">a<sub>Kabel</sub> = a<sub>100m</sub> · l ÷ 100 m &nbsp; | &nbsp; Pegel<sub>Ende</sub> = Pegel<sub>Start</sub> + Σ Verstärkung − Σ Dämpfung</p>
+<p>Kabeldämpfung bei der tatsächlichen Frequenz aus dem Datenblatt nehmen. Pegel z. B. in dBµV, Verstärkungen und Dämpfungen in dB. Beispiel: 72 dBµV, 20 m Kabel mit 25 dB pro 100 m und 4 dB Verteildämpfung ergeben 63 dBµV.</p>
+<h3>Busversorgung am Teilnehmer abschätzen</h3>
+<p class="formula">U<sub>Teilnehmer</sub> = U<sub>Versorgung</sub> − ΔU</p>
+<p>Der Spannungsfall folgt abschnittsweise aus dem Strom in diesem Abschnitt und dem Widerstand beider Leiter. Bei verteilten Teilnehmern fließt nicht überall derselbe Strom. Rechenwert mit den System- und Geräteangaben vergleichen; Buslänge und Topologie folgen dem jeweiligen System, nicht einer Universalformel.</p>
+</section>
+<section class="job" id="lf10"><p class="eyebrow">Lernfeld 10</p><h2>Leuchtenzahl und Aufheizzeit</h2>
+<dl><dt>Beleuchtungsstärke in einem Raum</dt><dd><p class="formula">Φ<sub>eff</sub> = Φ<sub>Leuchte</sub> · η · WF &nbsp; | &nbsp; n = E · A ÷ Φ<sub>eff</sub> &nbsp; | &nbsp; E = n · Φ<sub>eff</sub> ÷ A</p>
+<p>E in lx, A in m², Φ in lm. η ist hier der Nutzungsfaktor bezogen auf den Leuchtenlichtstrom, WF der Wartungsfaktor. Beide Faktoren als Dezimalzahl verwenden. Leuchtenzahl aufrunden. Gleich besetzte Reihen können mehr Leuchten erfordern.</p>
+<p><strong>Beispiel:</strong> 300 lx auf 32 m² bei 1.600 lm wirksamem Lichtstrom je Leuchte ergeben 6 Leuchten.</p></dd>
+<dt>Wasser erwärmen</dt><dd><p class="formula">Q = m · c · ΔT &nbsp; | &nbsp; t = Q ÷ P</p>
+<p>m in kg, c für Wasser näherungsweise 1,163 Wh/(kg·K), ΔT in K. Mit Q in Wh und Heizleistung P in W ergibt sich t in h. Wärmeverluste werden in der Übung vernachlässigt.</p>
+<p><strong>Beispiel:</strong> 50 kg Wasser um 20 K erwärmen benötigt rund 1,16 kWh.</p></dd></dl>
+<h3>Warmwassergerät: Heizenergie, Eingangsleistung und Kosten</h3>
+<p class="formula">W<sub>el</sub> = Q<sub>Wasser</sub> ÷ η &nbsp; | &nbsp; t = W<sub>el</sub> ÷ P<sub>el</sub> &nbsp; | &nbsp; Kosten = W<sub>el,kWh</sub> · Arbeitspreis</p>
+<p>Bei gegebener Heizleistung <em>am Wasser</em> direkt Q ÷ P<sub>Wasser</sub> rechnen, sonst Verluste nicht doppelt berücksichtigen. Ein konstanter Wirkungsgrad ist ein vereinfachtes Rechenmodell. Warmwassergeräte sind ausdrücklich Teil von <a href="https://www.qua-lis.nrw.de/system/files/media/document/file/elektroniker.pdf#page=36">LF 10 im NRW-Bildungsplan</a>; die Aufheizaufgabe hier ist selbst erstellt.</p>
+<h3>Beleuchtungsstärke: Messung und einfache Punktrechnung</h3>
+<p class="formula">E<sub>mittel</sub> = Σ E<sub>Messpunkt</sub> ÷ n &nbsp; | &nbsp; Gleichmäßigkeit U₀ = E<sub>min</sub> ÷ E<sub>mittel</sub></p>
+<p class="formula">Punktlichtquelle: E = I<sub>v</sub> · cos γ ÷ r²</p>
+<p>Beim Mittelwert gleich gewichtete Messpunkte vorausgesetzt. Für die vereinfachte Punktrechnung: Lichtstärke I<sub>v</sub> in cd in Richtung Messpunkt, r in m, γ zwischen Lichteinfall und Flächennormale. 400 cd bei 2 m senkrechtem Einfall ergeben 100 lx. Nicht mit der mittleren Raumbeleuchtung verwechseln.</p>
+<h3>Wärmepumpe: COP und Jahresarbeitszahl</h3>
+<p class="formula">COP = P<sub>Wärme</sub> ÷ P<sub>elektrisch</sub> &nbsp; | &nbsp; JAZ = Q<sub>Wärme,Jahr</sub> ÷ W<sub>el,Jahr</sub></p>
+<p>COP gilt am angegebenen Betriebspunkt, JAZ über ein Jahr. Bei Vergleichen die Systemgrenze beachten. Beispiel: 9.000 kWh Wärme und 3.000 kWh Strom ergeben JAZ 3.</p>
+</section>
+<section class="job" id="lf11"><p class="eyebrow">Lernfeld 11</p><h2>PV-Überschuss und Ladeleistung</h2>
+<p class="formula">P<sub>Überschuss</sub> = P<sub>PV,AC</sub> − P<sub>Haus</sub> &nbsp; | &nbsp; P<sub>Laden</sub> = √3 · U · I · cos φ</p>
+<p>Alle Leistungen für den Vergleich in kW angeben. Für symmetrisches Laden mit 400 V zwischen den Außenleitern und cos φ ≈ 1 ergeben 6 A je Außenleiter rund 4,16 kW. Das ist eine Momentaufnahme, keine Ertragsrechnung.</p>
+<h3>PV-String und Wechselrichter: Vorprüfung</h3>
+<p class="formula">P<sub>Generator,STC</sub> = n<sub>Module</sub> · P<sub>Modul,STC</sub> &nbsp; | &nbsp; U<sub>String</sub> = n<sub>Reihe</sub> · U<sub>Modul</sub></p>
+<p class="formula">U<sub>oc,T</sub> ≈ U<sub>oc,STC</sub> · [1 + β<sub>oc</sub> · (T<sub>Zelle</sub> − 25 °C)]</p>
+<p>β als relativer Wert pro K einsetzen, z. B. −0,28 %/K = −0,0028/K. Kälte erhöht typischerweise die Leerlaufspannung. Bei gleichartigen parallelen Strings addieren sich die Ströme am gemeinsamen Eingang. Reale Auslegung prüft auch den MPP-Spannungsbereich bei Temperatur, die zulässigen Eingangs- und Kurzschlussströme sowie Herstellergrenzen.</p>
+<h3>Ertrag und Batterie grob abschätzen</h3>
+<p class="formula">E<sub>Jahr</sub> ≈ P<sub>PV,kWp</sub> · spezifischer Ertrag &nbsp; | &nbsp; E<sub>nom</sub> ≈ U<sub>nom</sub> · Kapazität<sub>Ah</sub></p>
+<p>Spezifischer Ertrag in kWh/(kWp·Jahr); abhängig u. a. von Standort, Neigung und Verschattung. Batterieformel ergibt Wh, nicht kW. Beispiel: 48 V × 100 Ah ≈ 4,8 kWh nominal. Nutzbare Energie und AC-Abgabe fallen je nach Ladefenster und Verlusten geringer aus.</p>
+</section>
+<section id="jahr4"><h2>4. Ausbildungsjahr</h2></section>
+<section class="job" id="lf12"><p class="eyebrow">Lernfeld 12</p><h2>Leistungsbudget für Ladepunkte</h2>
+<p class="formula">P<sub>frei</sub> = P<sub>Grenze</sub> − P<sub>Grundlast</sub> − P<sub>Reserve</sub></p>
+<p>Bei gleichmäßiger Verteilung teilst du P<sub>frei</sub> durch die Zahl der gleichzeitig ladenden Fahrzeuge. Ein reines Wirkleistungsbudget ersetzt keine Kontrolle der Außenleiter und des tatsächlichen Lastmanagements.</p>
+<p><strong>Beispiel:</strong> 25 kW Grenze minus 12 kW Last und 3 kW Reserve lässt 10 kW frei, also 5 kW je Fahrzeug bei zwei Fahrzeugen.</p>
+<h3>Vereinfachter Spannungsfall bei symmetrischem Drehstrom</h3>
+<p class="formula">I<sub>B</sub> = P ÷ (√3 · U<sub>L</sub> · cos φ)</p>
+<p class="formula">ΔU ≈ √3 · l · I<sub>B</sub> · cos φ ÷ (κ · A) &nbsp; | &nbsp; ΔU % = 100 · ΔU ÷ U<sub>L</sub></p>
+<p>Diese Näherung vernachlässigt die Leitungsreaktanz. In der ohmschen Übung ist cos φ = 1. l ist der einfache Leitungsweg; nicht zusätzlich mit 2 multiplizieren. Für die reale Auslegung sind unter anderem der Leiterwiderstand bei Betriebstemperatur und gegebenenfalls die Leitungsreaktanz zu berücksichtigen. Beispiel: 40 m, 20 A und 4 mm² Cu bei κ = 56 ergeben in diesem Modell rund 6,19 V.</p>
+
+<h3>Lasten, Leitungsabschnitte und stärkste Phase</h3>
+<p class="formula">P<sub>Plan</sub> = Σ (g<sub>Gruppe</sub> · P<sub>installiert,Gruppe</sub>) &nbsp; | &nbsp; ΔU<sub>gesamt</sub> ≈ Σ ΔU<sub>Abschnitt</sub></p>
+<p>g ist ein begründeter Gleichzeitigkeitsfaktor je Lastgruppe, keine pauschale Einsparung. Spannungsfälle für denselben Versorgungspfad und mit dem Strom des jeweiligen Abschnitts berechnen. Bei unsymmetrischen einphasigen Lasten jeden Außenleiter separat prüfen; aus Gesamt-kW allein folgt keine Freigabe.</p>
+<h3>Spannungsfall einschließlich induktiver Reaktanz</h3>
+<p class="formula">ΔU ≈ √3 · I · l · (R′ cos φ + X′ sin φ) (symmetrischer Drehstrom, induktive Last)</p>
+<p>R′ und X′ in Ω/km und l als einfache Strecke in km. R′ bei maßgeblicher Leitertemperatur. In der entsprechenden einphasigen Hin-/Rückleiter-Näherung steht 2 statt √3, bei gleichen Leiterimpedanzen. Beispiel: 10 A, 0,10 km, R′ = 3,0 Ω/km, X′ = 0,1 Ω/km und cos φ = 0,8 ergeben rund 4,26 V im Drehstromfall.</p>
+</section>
+<section class="job" id="lf13"><p class="eyebrow">Lernfeld 13</p><h2>Verbrauch und Betriebskosten vergleichen</h2>
+<p class="formula">ΔP = P<sub>alt</sub> − P<sub>neu</sub> &nbsp; | &nbsp; ΔW = ΔP · t &nbsp; | &nbsp; Kosteneinsparung = ΔW · Arbeitspreis</p>
+<p>Bei ΔP in kW und t in Stunden ergibt sich die Einsparung in kWh. Mit €/kWh wird daraus Euro. Wenn die Betriebszeiten verschieden sind, rechne zuerst den Verbrauch jeder Anlage für sich.</p>
+<p><strong>Beispiel:</strong> 0,45 kW weniger für 2.000 h spart 900 kWh, bei 0,30 €/kWh also 270 €.</p>
+<h3>Blindleistungskompensation dokumentieren</h3>
+<p class="formula">Q<sub>C</sub> = P · (tan φ<sub>vorher</sub> − tan φ<sub>nachher</sub>)</p>
+<p>Q<sub>C</sub> ist hier der positive Betrag der gesamten benötigten kapazitiven Blindleistung (nicht pro Strang) für eine vorher und nachher induktive Last bei gleicher Wirkleistung und sinusförmigen Größen. Bei P in kW ergibt sich Q<sub>C</sub> in kvar. Alternativ: alte minus neue induktive Blindleistung. Das ist eine Abschätzung, keine Auslegung einer Kompensationsanlage.</p>
+
+<h3>Vorher/Nachher belastbar vergleichen</h3>
+<p class="formula">Einsparung in % = (W<sub>alt</sub> − W<sub>neu</sub>) ÷ W<sub>alt</sub> · 100 % &nbsp; | &nbsp; t<sub>einfach</sub> = Nettoinvestition ÷ jährliche Nettoeinsparung</p>
+<p>Bei gleichen Einheiten und positivem Ausgangsverbrauch. Die einfache Amortisation setzt eine positive jährliche Einsparung voraus, berücksichtigt aber keine Zinsen oder Preisänderungen. Beispiel: 900 € Investition und 300 €/Jahr Nettoeinsparung ergeben 3 Jahre.</p>
+<h3>PV-Betrieb nach einer Anpassung auswerten</h3>
+<p class="formula">Eigenverbrauchsquote = E<sub>PV vor Ort genutzt</sub> ÷ E<sub>PV erzeugt</sub> · 100 % &nbsp; | &nbsp; Autarkiegrad = E<sub>Last durch PV gedeckt</sub> ÷ E<sub>Last gesamt</sub> · 100 %</p>
+<p>Zeitraum und Bilanzgrenze einheitlich wählen. Bei Speicher, Netzladung und Speicherverlusten nur passend zugeordnete Energie verwenden; gespeicherten und später entladenen PV-Strom nicht doppelt zählen. Beispiel ohne Speicher: 1.500 kWh selbst genutzt bei 5.000 kWh erzeugt und 3.000 kWh Last: 30 % Eigenverbrauch und 50 % Autarkie.</p>
+</section>
+
+<div class="job"><h2>Quellen für konkrete Anwendungen</h2><ul>
+<li><a href="https://www.electrical-installation.org/enwiki/TT_system_-_Principle">Schneider Electric: TT-System mit RCD</a>, <a href="https://www.electrical-installation.org/enwiki/Verification_of_the_withstand_capabilities_of_cables_under_short-circuit_conditions">thermische Kurzschlussfestigkeit</a> und <a href="https://www.electrical-installation.org/enwiki/Calculation_of_voltage_drop_in_steady_load_conditions">Spannungsfall</a></li>
+<li><a href="https://cache.industry.siemens.com/dl/files/032/109753032/att_935777/v1/logo_system_manual_en-US_en-US.pdf#page=91">Siemens LOGO!: analoge Signale</a></li>
+<li><a href="https://www.kathrein-ds.com/produkt/lcd-89/">Kathrein: Beispiel für frequenzabhängige Kabeldämpfung</a></li>
+<li><a href="https://files.sma.de/downloads/DC-PL-de-11.pdf">SMA: PV-Generator und Temperaturgrenzen</a></li>
+</ul></div><footer><p>Fachliche Einordnung: <a href="https://www.qua-lis.nrw.de/system/files/media/document/file/elektroniker.pdf#page=25">NRW-Bildungsplan</a> · <a href="https://www.licht.de/de/lichtplanung/planung-in-der-praxis/wirkungsgradverfahren/">Wirkungsgradverfahren bei licht.de</a>.</p><p>Weitere Quellen: <a href="https://www.europa-lehrmittel.de/leseprobe/30289-4.pdf">Europa-Lehrmittel: Formeln für Elektrotechniker (Leseprobe)</a> · <a href="https://www.standardsicherung.schulministerium.nrw.de/cms/zentralabitur-berufliches-gymnasium/faecher/getfile.php?file=2876">NRW-Formelsammlung für Elektrotechnik</a> · <a href="https://de.electrical-installation.org/dewiki/Praktische_Hinweise_zur_Ermittlung_der_Schutzeinrichtungen">Schneider Electric: Leitungsschutz</a> · <a href="https://www.eaton.com/content/dam/eaton/markets/machinebuilding/eaton-wiring-manual-pu08703001z-de-de-de.pdf#page=227">Eaton: Stern-Dreieck-Anlauf</a>.</p></footer><p><a href="./#uebungen">Zurück zu den Beispielaufträgen</a></p><!-- public-legal-links --></main></body></html>
