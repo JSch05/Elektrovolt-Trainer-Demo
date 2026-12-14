@@ -1,0 +1,232 @@
+/* Only the simulator loads this stylesheet. Keep its original palette and diagram. */
+#case-header {
+  margin-block: 4px 12px;
+}
+#case-header .row {
+  align-items: baseline;
+}
+#case-header h1 {
+  margin-block: 3px 4px;
+}
+#case-header #task {
+  max-inline-size: 70ch;
+  margin-block: 6px 0;
+}
+#case-context {
+  display: grid;
+  gap: 8px;
+  margin-block: 12px;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+#case-context:not(:has(:is(#pump-controls, #regulator, #gate-controls):not([hidden]), > #gate-drive:not([hidden]))) {
+  display: none;
+}
+#case-context[hidden] {
+  display: none;
+}
+#case-context #drive-position {
+  inline-size: auto;
+  margin: 4px 8px;
+}
+#case-context select {
+  max-inline-size: 100%;
+}
+#case-context p:last-child {
+  margin-block-end: 0;
+}
+#pump-controls .pump-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+}
+#pump-controls .pump-settings select {
+  inline-size: auto;
+  margin: 3px 4px 3px 0;
+}
+#pump-view {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-block: 8px;
+}
+#pump-vessel {
+  position: relative;
+  block-size: 64px;
+  border: 2px solid #255967;
+  border-radius: 6px 6px 12px 12px;
+  overflow: hidden;
+  background: #e6f4f3;
+}
+#pump-fill {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0;
+  background: #2681a5;
+  transition: height .14s linear;
+}
+#pump-percent {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  #pump-fill { transition: none; }
+}
+.bench-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin-block: 12px 16px;
+}
+.bench-layout > * {
+  min-inline-size: 0;
+}
+.bench-layout > aside {
+  position: sticky;
+  inset-block-start: 10px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  max-block-size: calc(100dvh - 20px);
+  overflow-y: auto;
+}
+.bench-layout :is(#meter-panel, #diagnosis-panel, #bench-help, #trainer-bench) {
+  min-inline-size: 0;
+}
+.bench-layout #board .sheet {
+  min-inline-size: 0;
+}
+.bench-layout #meter-panel {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+.bench-layout #meter-panel .screen {
+  min-inline-size: 0;
+}
+.bench-layout #reading {
+  white-space: nowrap;
+}
+.bench-layout #meter-log {
+  margin-top: 8px;
+  padding: 5px 0 0;
+  border: 0;
+  border-top: 1px solid #527080;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+.bench-layout #meter-log summary {
+  font-size: .85rem;
+}
+.bench-layout #log {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.bench-layout #diagnosis-panel select {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  text-overflow: ellipsis;
+}
+.bench-layout #diagnosis-panel p,
+.bench-layout #bench-help p {
+  overflow-wrap: anywhere;
+}
+.bench-layout #next-fault:not([hidden]) {
+  margin-block-start: 5px;
+}
+.bench-layout :is(button, select, summary, a):focus-visible {
+  outline: 2px solid #127389;
+  outline-offset: 2px;
+}
+.bench-layout #meter-panel :is(button, summary):focus-visible {
+  outline-color: #9af4d6;
+  outline-offset: -2px;
+}
+@media (max-width: 760px) {
+  #case-header .row {
+    align-items: center;
+  }
+  .bench-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .bench-layout > aside {
+    display: contents;
+  }
+  html {
+    scroll-padding-block-end: calc(var(--bench-meter-height, 174px) + max(8px, env(safe-area-inset-bottom)) + 12px);
+  }
+  main {
+    padding-block-end: calc(var(--bench-meter-height, 174px) + max(8px, env(safe-area-inset-bottom)) + 12px);
+  }
+  .bench-layout #meter-panel {
+    position: fixed;
+    inset-block-start: auto;
+    inset-block-end: max(8px, env(safe-area-inset-bottom));
+    inset-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+    z-index: 3;
+    max-block-size: 45vh;
+    max-block-size: 45dvh;
+    overflow-y: auto;
+    padding: 7px 10px;
+    box-shadow: 0 2px 6px #11263535;
+  }
+  .bench-layout #meter-panel .row {
+    gap: 4px;
+  }
+  .bench-layout #meter-panel button {
+    min-block-size: 36px;
+    padding: 5px 7px;
+    font-size: .82rem;
+  }
+  .bench-layout #meter-panel strong {
+    font-size: .9rem;
+  }
+  .bench-layout #meter-panel .screen {
+    margin-block: 4px;
+    padding: 4px 8px;
+  }
+  .bench-layout #reading {
+    font-size: clamp(20px, 7vw, 29px);
+  }
+  .bench-layout #meter-panel #guide {
+    font-size: .8rem;
+    margin-block: 5px 0;
+  }
+  .bench-layout #meter-log {
+    margin-top: 4px;
+  }
+  .bench-layout #log {
+    max-block-size: 52px;
+  }
+  .bench-layout #plan:not([data-expanded=yes]) {
+    block-size: min(385px, 112vw);
+  }
+}
+
+.gate-travel { display:flex; gap:12px; align-items:center; }
+.gate-frame { width:80px; height:48px; border:2px solid #203645; overflow:hidden; flex:none; background:#fff; }
+#gate-panel,#signal-panel { height:100%; width:100%; background:repeating-linear-gradient(#315465 0 6px,#4c6b7b 6px 8px); transform:translateY(-50%); transition:transform .12s linear; }
+#gate-opening,#signal-opening { inline-size:min(100%,160px); }
+#drive-hold-wrap[hidden] { display:none; }
+
+.gate-buttons { justify-content:flex-start; margin-block:8px; }
+#drive-stop {background:#fff0ee;color:#aa2d28;border-color:#f8ccc8;}
+#onboard-controls[hidden], #drive-notice:empty {display:none;}
+.signal-status {display:flex;flex-wrap:wrap;gap:6px;margin-block:6px;}
+.signal-status p {margin:0;padding:4px 7px;border-radius:6px;background:#edf2f6;color:#344857;font-size:.875rem;}
+.signal-status p.signal-on {background:#a2f1c7;color:#064629;font-weight:650;}
+#plan.signal-k2 #signal-coil-k2,#plan.signal-k3 #signal-coil-k3,#plan.signal-h1 #signal-coil-k1 {fill:#76e6bd;stroke:#075a3a;stroke-width:3;}
+#plan.signal-h1 circle.lamp-symbol {fill:#91ecc0;stroke:#075a3a;}
+#regulator { max-inline-size:420px; }
+.regulator-readout,.regulator-scale { display:flex;justify-content:space-between;align-items:center;gap:8px; }
+.regulator-readout output { white-space:nowrap;font:700 1.05rem system-ui; }
+#regulator-temperature { display:block;inline-size:100%;margin:4px 0 0;min-block-size:32px;accent-color:#087763; }
+.regulator-scale { font-size:.875rem;color:#405b67; }
+#repair-state:not([hidden]) { display:inline-block;padding:4px 8px;border-radius:6px;background:#d7f8e9;color:#075435;font-weight:650; }

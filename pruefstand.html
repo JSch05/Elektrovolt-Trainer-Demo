@@ -1,0 +1,74 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ElektroTrainer · Virtueller Prüfstand</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff2f5;color:#182937;font:15px/1.45 system-ui}main,nav{max-width:1070px;margin:auto;padding:16px 20px}header{background:#112635;color:white}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}nav{font-size:19px;font-weight:750}nav b{color:#59e5ba}button,select{font:inherit;font-weight:600;background:white;color:inherit;padding:10px 14px;border:1px solid #cad4dd;border-radius:9px;cursor:pointer}button:active{transform:translateY(1px)}nav button{background:#244051;border:0;font-size:14px}h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.8px;margin:6px 0}p{margin:6px 0}small{font-size:12px;font-weight:700;letter-spacing:1px;color:#40716d}article{display:grid;grid-template-columns:1.28fr 1fr;gap:16px;margin:16px 0}section,details{background:white;border:1px solid #d5dee4;border-radius:15px;overflow:hidden;padding:16px}aside{display:grid;gap:12px;align-content:start}#board{padding:0;display:flex;flex-direction:column}.bar{padding:14px 16px;border-bottom:1px solid #dde4ea}.sheet{background:radial-gradient(#d5dfe6 .8px,transparent 1px) center/14px 14px;flex:1;display:grid;place-items:center}svg{width:100%;height:510px;max-height:510px;touch-action:manipulation}path,line,rect{stroke:#203645;stroke-width:2.4;fill:none}text{font:600 15px monospace;fill:#203645}.terminal{cursor:pointer}.terminal circle{fill:#fff;stroke:#127389;stroke-width:2.5}.terminal text{fill:#126076;font-size:13px}.terminal .hit{stroke:none;fill:transparent}.terminal:hover circle:first-child{stroke-width:4}.terminal.rot circle:first-child{fill:#db4246;stroke:#db4246}.terminal.com circle:first-child{fill:#16202c;stroke:#16202c}.terminal:is(.rot,.com) text{fill:white}.on rect{fill:#76e6bd}#foot{border-top:1px solid #dce5eb;font-size:13px;padding:12px 16px}.dark{background:#182f3f;color:white}.screen{background:#d4e5cf;color:#132b27;border-radius:7px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;margin:10px 0}output{font:bold 33px monospace}.dark button{background:#243e50;border:1px solid #527080;font-size:14px}.dark button.active{background:white;color:#142a39}#log{max-height:88px;overflow:auto;font:14px/1.6 monospace;color:#abefd9}#state{background:#ebeff3;padding:5px 9px;border-radius:6px;font-size:13px}#state.lit{background:#bdffdf;color:#075435}.go{background:#087763;color:white;border-color:#087763}#stop{background:#fff0ee;color:#aa2d28;border-color:#f8ccc8}#start,#stop{flex:1;touch-action:none;user-select:none;-webkit-user-select:none}#start[aria-pressed=true]{background:#054536;box-shadow:inset 0 0 0 3px #58e3b2}select{width:100%;margin:10px 0;font-weight:400}summary{cursor:pointer;font-weight:600}footer{font-size:13px;color:#526373;padding:15px 0}#feedback{color:#076650;font-weight:600}#feedback.bad{color:#a63b24}label{font-size:14px}#task{max-width:730px}#hint{font-size:14px}button:hover{filter:brightness(.95)}@media(max-width:740px){main,nav{padding:12px}article{display:block}aside{margin-top:10px}svg{height:385px;max-height:385px}.dark{position:relative}section{padding:12px}#board .bar{padding:9px}nav{font-size:16px}button{padding:9px}#foot{padding:9px}}
+</style><style>#plan.drive-up-on #drive-coil-up,#plan.drive-down-on #drive-coil-down{fill:#76e6bd}#drive-up,#drive-down{touch-action:none;user-select:none;-webkit-user-select:none}#drive-up[hidden],#drive-down[hidden],#start[hidden],#start-hold[hidden]{display:none}#plan .mechanical{stroke-dasharray:3 3;stroke-width:1.55}#plan .terminal-no{font-size:11px;font-weight:450}#plan .plan-note{font-size:11px;font-weight:500}#plan .plan-title{font-size:14px;font-weight:650}#plan .component-label{font-size:13px;font-weight:650}#plan .junction{fill:#203645}#plan path[data-closed="true"]{stroke:#087763;stroke-width:3}#plan .external-terminal{fill:#fff;stroke:#203645;stroke-width:1.75}#plan[data-expanded="yes"] #phase-terminal{display:none}#plan .lamp-symbol{stroke:#203645;stroke-width:2;fill:none}#plan.on .lamp-symbol{stroke:#087763}#plan.on rect:not(.coil-symbol){fill:none}#plan[data-expanded="yes"]{height:auto;max-height:none;display:block;width:100%;aspect-ratio:var(--diagram-ratio,400/635)}</style>
+<link rel="stylesheet" href="./pruefstand.css?v=1">
+<header><nav><a href="./" style="color:inherit;text-decoration:none"><b>ϟ</b> ElektroTrainer · Übersicht</a><button id="new">Anderen Prüfstand öffnen</button></nav></header>
+<main><div class="row" style="justify-content:flex-start;margin-bottom:12px" aria-label="Prüfstand auswählen"><a href="./pruefstand.html?fall=13">Torsteuerung</a><a href="./pruefstand.html?fall=7">Pumpensteuerung</a></div><div id="case-header"><small id="case-number" aria-live="polite">STEUERUNGSTECHNIK · ÜBUNGSMODUS</small>
+<div class="row"><h1 id="case-name">Schütz mit Selbsthaltung</h1><button id="mode">Fehlersuche starten →</button></div>
+<p id="repair-state" hidden>Nach Reparatur · Fehler behoben</p><p id="task" tabindex="-1"></p></div>
+<div id="case-context" hidden>
+<div id="pump-controls" hidden>
+  <div class="pump-settings"><label for="pump-operation">Betriebsart</label><select id="pump-operation"><option value="Auto">Auto</option><option value="Hand">Hand</option></select>
+  <label for="pump-level">Füllstand setzen</label><select id="pump-level"><option value="Leer">Leer</option><option value="Mittelstand">Mittelstand</option><option value="Voll">Voll</option></select></div>
+  <div id="pump-view"><div id="pump-vessel" role="meter" aria-label="Füllstand des Behälters" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pump-fill" aria-hidden="true"></div></div>
+  <div><p><strong id="pump-percent" aria-hidden="true">0 %</strong></p><p id="pump-motion" role="status"></p><p id="pump-sensor"></p></div></div>
+  <p>Auto: B1 startet bei Voll, K1 hält bis Leer. B2 stoppt beide Betriebsarten bei Leer.</p>
+</div>
+<div id="regulator" hidden>
+  <div class="regulator-readout"><label for="regulator-temperature">Raumtemperatur im Modell (Istwert)</label><output id="regulator-value" for="regulator-temperature" aria-live="off">18,9 °C</output></div>
+  <input id="regulator-temperature" type="range" min="17" max="20" step="0.1" value="18.9" aria-valuetext="18,9 °C">
+  <div class="regulator-scale" aria-hidden="true"><span>17,0 °C</span><span>20,0 °C</span></div>
+</div>
+<div id="gate-controls" hidden>
+<p>Fahre das virtuelle Tor auf oder zu. Die Endschalter melden die Torstellung automatisch. Der Schaltplan zeigt nur den Meldekreis.</p>
+<div class="gate-travel"><div class="gate-frame" aria-hidden="true"><div id="signal-panel"></div></div><div><meter id="signal-opening" min="0" max="100" value="50" aria-label="Toröffnung in Prozent"></meter><p id="gate-position" role="status"></p></div></div>
+<div class="row gate-buttons"><button type="button" class="go" id="signal-up">Hallentor AUF</button><button type="button" class="go" id="signal-down">Hallentor ZU</button></div>
+<label><input id="gate-test" type="checkbox"> S3 · Lampentest</label>
+<div class="signal-status" aria-live="polite"><p id="gate-open-status"></p><p id="gate-close-status"></p><p id="gate-lamp-status"></p></div>
+</div>
+<div id="gate-drive" hidden>
+<label for="drive-mode">Betrieb</label> <select id="drive-mode" style="width:auto;margin:4px 8px"><option value="soll">Sollbetrieb</option><option value="fehler">Fehlersuche</option></select>
+<label for="drive-position">Tor positionieren</label><select id="drive-position"><option value="middle">Zwischen den Endlagen</option><option value="open">Endlage AUF</option><option value="closed">Endlage ZU</option></select>
+<div class="gate-travel"><div class="gate-frame" aria-hidden="true"><div id="gate-panel"></div></div><div><meter id="gate-opening" min="0" max="100" value="50" aria-label="Toröffnung in Prozent"></meter><p id="drive-travel"></p><p id="drive-limit-status"></p></div></div>
+<div class="row gate-buttons"><button type="button" class="go" id="drive-up" hidden>S1 · AUF</button><button type="button" class="go" id="drive-down" hidden>S2 · ZU</button><button type="button" id="drive-stop">S0 · AUS</button></div><label id="drive-hold-wrap" hidden><input id="drive-hold" type="checkbox"> ZU zum Messen gedrückt halten</label><p id="drive-notice" role="status"></p>
+</div></div>
+<article class="bench-layout"><section id="board"><div class="row bar"><strong id="board-title">Steuerstromkreis · 230 V~</strong><span id="state"></span></div>
+<div class="sheet">
+<svg viewBox="0 0 400 460" aria-label="Stromlaufplan mit sechs anwählbaren Messpunkten" id="plan">
+<g id="base-circuit"><path d="M32 30H368M145 30V124M145 161V210H280V229M145 210V229M145 267V320H280V267M145 320V364M145 405V434M32 434H368"/>
+<rect x="136" y="57" width="18" height="33"/>
+<text x="32" y="20" id="feed-legend">L</text><text x="32" y="453" class="component-label">-X1:2 N</text>
+<text x="257" y="20" class="plan-note">230 V~ 50 Hz</text>
+<text x="94" y="78" class="component-label">-F1</text>
+<path d="M145 124V141H133"/><path id="offblade" data-closed="true" d="M145 161L133 141"/>
+<path class="mechanical" d="M111 140H132"/><path d="M111 132V148M105 140H111"/>
+<text x="38" y="144" class="component-label">-S0 AUS</text>
+<text x="156" y="127" class="terminal-no">11</text><text x="156" y="166" class="terminal-no">12</text>
+<path id="blade" data-closed="false" d="M145 267L133 229"/>
+<path class="mechanical" d="M111 248H135"/><path d="M111 240V256M105 248H111"/>
+<path id="aux" data-closed="false" d="M280 267L268 229"/>
+<text x="49" y="221" class="component-label">-S1 EIN</text>
+<text x="156" y="232" class="terminal-no">13</text><text x="156" y="272" class="terminal-no">14</text>
+<text x="286" y="214" class="component-label">-K1</text>
+<text x="292" y="232" class="terminal-no">13</text><text x="292" y="272" class="terminal-no">14</text>
+<rect class="coil-symbol" x="115" y="364" width="60" height="41"/>
+<text x="72" y="389" class="component-label">-K1</text>
+<text x="156" y="357" class="terminal-no">A1</text><text x="156" y="421" class="terminal-no">A2</text>
+<path d="M145 30H203M145 105H203M145 185H203M145 287H91M145 320H203M145 434H203"/>
+<circle id="phase-terminal" cx="32" cy="30" r="3.4" class="external-terminal"/><circle cx="32" cy="434" r="3.4" class="external-terminal"/><g id="dots"></g></g><g id="extra-plan"></g><g id="points"></g>
+</svg></div>
+<div id="foot"><p id="plan-caption"></p><span id="point-legend">Messpunkte A–F antippen</span> · <strong id="mini"></strong></div>
+<div class="row bar" id="onboard-controls"><button id="start" class="go">S1 · EIN</button><button id="stop">S0 · AUS</button></div>
+<div style="padding:10px 15px"><label id="start-hold"><input id="hold" type="checkbox"> S1 zum Messen gedrückt halten</label><p id="switch-status" aria-live="polite"></p></div>
+</section>
+<aside><section class="dark" id="meter-panel"><div class="row"><strong>Digitalmultimeter</strong><button id="clear">Zurücksetzen</button></div>
+<div class="screen"><b id="meter-mode">V~ AC</b><output id="reading" aria-live="polite"></output></div>
+<div class="row"><button id="red"></button><button id="black"></button><button id="swap">⇄ Tauschen</button></div>
+<p id="guide"></p><details id="meter-log"><summary>Messprotokoll</summary><div id="log"></div></details></section>
+<section id="diagnosis-panel"><strong id="heading"></strong><p id="gate-reference" hidden>Teste beide Richtungen und beobachte K1 und K2. Für die Diagnose wechselst du oben auf „Fehlersuche“.</p><div id="practice"><p>Drücke EIN und lass los. Der Hilfskontakt von K1 überbrückt S1. Mit AUS fällt das Schütz ab.</p><p>Miss E gegen F vor und nach dem Einschalten. Wie ändert sich die Spulenspannung?</p></div>
+<div id="quiz" hidden><p id="diagnosis-method"></p><select id="answer" aria-label="Fehlerursache"></select><div class="row"><button class="go" id="check">Diagnose prüfen</button><button id="tip">Tipp</button></div><p id="hint" hidden></p><p role="status" id="feedback"></p><p id="repair-steps" hidden></p><div class="row"><button type="button" class="go" id="repair" hidden>Nach Reparatur testen</button> <button type="button" id="next-fault" hidden>Anderen Prüfstand öffnen</button> </div></div>
+</section>
+<details id="bench-help"><summary>Wie bediene ich den Prüfstand?</summary><p>Wähle die rote oder schwarze Messspitze und tippe einen Buchstaben im Plan an. Nach jeder Auswahl wechselt die Spitze. Im Grundplan ist A der Eingang vor F1 und F der Neutralleiter N. Je nach Auftrag kommen Messpunkte hinzu. Alle Steuerstromkreise im Prüfstand arbeiten mit 230 V Wechselspannung. Gemessen wird in V~. F und gegebenenfalls weitere mit N gekennzeichnete Punkte liegen am Neutralleiter. Beim Tauschen der Spitzen bleibt der angezeigte Wert gleich.</p><p>Für eine Messung während des Startens setze den Haken bei S1. Entferne ihn zum Loslassen. AUS unterbricht den Steuerstromkreis, ohne S1 zu lösen. Wenn du AUS loslässt und S1 noch gehalten wird, kann K1 im fehlerfreien Aufbau wieder anziehen. Das Protokoll speichert die letzten Messwerte mit Tasterstellung.</p><p>S0 ist ein Öffner, S1 und der Hilfskontakt K1 sind Schließer. Im Schaltbild bewegen sich die Kontakte beim Betätigen. Ein geschlossener Kontakt berührt seinen Gegenkontakt. Grün markiert die Kontaktstellung, nicht die Spannung. Verdeckte elektrische Fehler prüfst du am Multimeter.</p></details>
+</aside></article><footer>Virtuelles Lehrmodell. Kein Ausführungsplan. Die Torübung zeigt nur Steuerlogik, nicht den Motorstromkreis oder die Sicherheitseinrichtungen. <a href="./impressum.html">Impressum</a> · <a href="./datenschutz.html">Datenschutz</a></footer></main>
+<script src="./pruefstand-plaene.js?v=1"></script><script src="./pruefstand.js?v=1"></script></html>
